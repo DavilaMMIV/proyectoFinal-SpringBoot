@@ -15,25 +15,21 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
     </header>
     <main class="container-fluid">
         <section class="contenedor-formulario card shadow-sm">
-            <p class="antetitulo">BIENVENIDO A CASA</p>
-            <h1>Tu espacio, a un clic.</h1>
+            <h1>Inicia Sesion.</h1>
             <p>Inicia sesión para gestionar tu condominio.</p>
             <p class="aviso error alert alert-danger" role="alert" th:if="${param.error}">Correo o contraseña incorrectos.</p>
             <p class="aviso alert alert-success" role="status" th:if="${param.registrado}">Cuenta creada. Ya puedes iniciar sesión.</p>
             <form th:action="@{/iniciar-sesion}" method="post"><label class="form-label">Correo electrónico<input class="form-control" type="email"
                         name="correo" autocomplete="username" required></label><label class="form-label">Contraseña<input class="form-control" type="password"
-                        name="contrasena" autocomplete="current-password" required></label><button class="btn btn-primary">Iniciar sesión
-                    →</button></form>
+                        name="contrasena" autocomplete="current-password" required></label><button class="btn btn-primary">Iniciar sesión</button></form>
             <p>¿Aún no tienes cuenta? <a href="/registro">Regístrate aquí</a></p>
         </section>
     </main>
     <footer><span class="marca">habita</span>
-        <form th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn btn-primary"
-                type="submit">Cerrar sesión</button></form>
     </footer>
 </body>
 

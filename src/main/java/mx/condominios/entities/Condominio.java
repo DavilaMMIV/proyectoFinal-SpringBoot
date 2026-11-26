@@ -8,14 +8,15 @@ public class Condominio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
-    @Column(name = "name")
+    @Column(name = "nombre")
     public String nombre;
-    @Column(name = "location")
+    @Column(name = "ubicacion")
     public String ubicacion;
-    @Column(name = "bedrooms")
+    @Column(name = "recamaras")
     public int recamaras;
+    @Column(name = "area")
     public int area;
-    @Column(name = "price")
+    @Column(name = "precio")
     public int precio;
 
     public Long getId() {

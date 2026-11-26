@@ -110,14 +110,15 @@ public class ControladorAccesos {
     }
 
     @PostMapping("/administracion/accesos/residente")
-    String residente(@RequestParam Long alquilerId, Authentication usuario, RedirectAttributes mensajes) {
-        return ejecutar(() -> servicio.entradaResidente(alquilerId, usuario.getName()), mensajes,
+    String residente(@RequestParam String folio, Authentication usuario, RedirectAttributes mensajes) {
+        return ejecutar(() -> servicio.entradaResidente(folio, usuario.getName()), mensajes,
                 "/administracion/accesos");
     }
 
     @PostMapping("/administracion/accesos/{id}/salida")
-    String salida(@PathVariable Long id, Authentication usuario, RedirectAttributes mensajes) {
-        return ejecutar(() -> servicio.salida(id, usuario.getName()), mensajes, "/administracion/accesos");
+    String salida(@PathVariable Long id, @RequestParam(required = false) String folio, Authentication usuario,
+            RedirectAttributes mensajes) {
+        return ejecutar(() -> servicio.salida(id, folio, usuario.getName()), mensajes, "/administracion/accesos");
     }
 
     private String ejecutar(Runnable operacion, RedirectAttributes mensajes, String destino) {

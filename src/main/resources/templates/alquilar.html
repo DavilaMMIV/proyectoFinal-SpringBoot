@@ -14,26 +14,29 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
     </header>
-    <main class="container-fluid">
-        <section class="contenedor-formulario card shadow-sm">
-            <p class="antetitulo">TU NUEVO HOGAR</p>
-            <h1 th:text="${condominio.nombre}"></h1>
-            <p th:text="${condominio.ubicacion}"></p>
-            <h2 th:text="${'$' + condominio.precio + ' MXN / mes'}"></h2>
-            <p>El alquiler quedará asociado al nombre, correo y teléfono de tu cuenta. Al confirmar recibirás un folio
-                personal de identificación para presentarlo al entrar o salir.</p>
-            <p class="aviso error alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></p>
-            <form th:action="@{/alquilar/{id}(id=${condominio.id})}" method="post"><label class="form-label">Fecha de inicio<input
-                        type="date" name="fechaInicio" th:min="${hoy}" th:value="${hoy}" required></label>
-                <p class="atenuado">Este registro no realiza un cobro en línea.</p><button class="btn btn-primary">Confirmar alquiler →</button>
-            </form>
+    <main class="container-fluid pagina-alquilar">
+        <section class="reserva-condominio">
+            <div class="detalle-reserva">
+                <h1>Condominio seleccionado</h1>
+                <h2 class="nombre-condominio" th:text="${condominio.nombre}"></h2>
+                <p class="ubicacion-reserva" th:text="${condominio.ubicacion}"></p>
+                <p class="descripcion-reserva">El alquiler quedará asociado al nombre, correo y teléfono de tu cuenta. Al confirmar recibirás un folio
+                    personal de identificación para presentarlo al entrar o salir.</p>
+            </div>
+            <aside class="panel-reserva">
+                <p class="etiqueta-reserva">Precio mensual</p>
+                <h2 th:text="${'$' + condominio.precio + ' MXN / mes'}"></h2>
+                <p class="aviso error alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></p>
+                <form class="formulario-reserva" th:action="@{/alquilar/{id}(id=${condominio.id})}" method="post">
+                    <label class="form-label">Fecha de inicio<input class="form-control" type="date" name="fechaInicio" th:min="${hoy}" th:value="${hoy}" required></label>
+                    <button class="btn btn-primary" type="submit">Confirmar alquiler</button>
+                </form>
+            </aside>
         </section>
     </main>
     <footer><span class="marca">habita</span>
-        <form th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn btn-primary"
-                type="submit">Cerrar sesión</button></form>
     </footer>
 </body>
 

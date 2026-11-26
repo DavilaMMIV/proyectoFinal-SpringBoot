@@ -66,6 +66,10 @@ header.barra-navegacion {
     gap: 12px;
 }
 
+.barra-navegacion .form-cerrar-sesion {
+    margin: 0 0 0 4px;
+}
+
 .barra-navegacion .boton-navegacion {
     padding: 11px 20px;
     border: 1px solid #ffffff60;
@@ -91,6 +95,25 @@ header.barra-navegacion {
     box-shadow: none;
 }
 
+.barra-navegacion .boton-cerrar-sesion {
+    padding: 11px 18px;
+    border: 1px solid #ffffff50;
+    border-radius: 10px;
+    background: #ffffff12;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.barra-navegacion .boton-cerrar-sesion:hover,
+.barra-navegacion .boton-cerrar-sesion:focus-visible {
+    transform: translateY(-2px);
+    border-color: #f2c7bc;
+    background: #f2c7bc;
+    color: #542d27;
+}
+
 @media (max-width: 520px) {
     header.barra-navegacion {
         padding: 16px;
@@ -101,6 +124,14 @@ header.barra-navegacion {
     }
 
     .barra-navegacion .boton-navegacion {
+        padding: 10px 12px;
+    }
+
+    .barra-navegacion .form-cerrar-sesion {
+        margin-left: 0;
+    }
+
+    .barra-navegacion .boton-cerrar-sesion {
         padding: 10px 12px;
     }
 }
@@ -213,10 +244,37 @@ button {
 
 .pasos {
     display: flex;
-    gap: 30px;
-    margin-top: 45px;
-    font-size: 11px;
-    color: #7a8478
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 38px;
+}
+
+.pasos .paso {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 20px 11px 11px;
+    border: 1px solid #e2e7dd;
+    border-radius: 999px;
+    background: #fff;
+    color: #526157;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px #263f350a;
+}
+
+.pasos .paso-numero {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8efe5;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
 }
 
 .arquitectura {
@@ -294,6 +352,13 @@ button {
     justify-content: space-between;
     align-items: center;
     margin: 30px 0
+}
+
+.acciones-espacio {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
 }
 
 .titulo-seccion h2 {
@@ -430,14 +495,7 @@ button {
 }
 
 footer {
-    border-top: 1px solid #dfe3da;
-    padding: 25px 40px;
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted)
+    display: none
 }
 
 .texto {
@@ -460,6 +518,101 @@ footer {
 
 .contenedor-formulario>p {
     color: #6d776e
+}
+
+.pagina-alquilar {
+    max-width: 1120px;
+    padding-top: 58px;
+    padding-bottom: 70px;
+}
+
+.reserva-condominio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 410px);
+    align-items: center;
+    gap: clamp(32px, 7vw, 90px);
+    padding: clamp(28px, 6vw, 72px);
+    border: 1px solid #e0e6dc;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #f0f3e9, #faf9f3 58%);
+}
+
+.detalle-reserva .antetitulo {
+    margin-bottom: 16px;
+}
+
+.detalle-reserva h1 {
+    max-width: 620px;
+    margin: 0 0 18px;
+    font: 700 34px Manrope, sans-serif;
+    letter-spacing: -.045em;
+}
+
+.nombre-condominio {
+    margin: 0 0 12px;
+    font: 700 clamp(32px, 4vw, 40px) Manrope, sans-serif;
+    letter-spacing: -.045em;
+    line-height: 1.12;
+}
+
+.ubicacion-reserva {
+    color: #657469;
+    font-size: 17px;
+}
+
+.descripcion-reserva {
+    max-width: 540px;
+    margin-top: 34px;
+    color: #69756b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.panel-reserva {
+    padding: 30px;
+    border: 1px solid #e1e6dd;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 40px #263f3512;
+}
+
+.etiqueta-reserva {
+    margin: 0 0 5px;
+    color: #758171;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.panel-reserva h2 {
+    margin: 0 0 24px;
+    color: var(--green);
+    font: 700 28px Manrope, sans-serif;
+    letter-spacing: -.04em;
+}
+
+.formulario-reserva .form-label {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formulario-reserva .form-control {
+    min-height: 48px;
+    margin-top: 8px;
+    border-color: #dce3d7;
+    border-radius: 8px;
+}
+
+.formulario-reserva .atenuado {
+    margin: 12px 0 20px;
+    font-size: 12px;
+}
+
+.formulario-reserva .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 9px;
+    font-weight: 600;
 }
 
 label {
@@ -576,6 +729,161 @@ small,
     border-radius: 8px
 }
 
+.pagina-accesos {
+    max-width: 1280px;
+    padding-top: 36px;
+    padding-bottom: 48px;
+}
+
+.seccion-operacion {
+    margin-bottom: 34px;
+}
+
+.seccion-operacion > p {
+    max-width: 760px;
+    margin: 0 0 18px;
+    color: var(--muted);
+}
+
+.bloques-operacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.panel-operacion {
+    padding: 24px;
+    border: 1px solid #e0e6dc;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px #263f3508;
+}
+
+.panel-operacion h2,
+.seccion-historial h2 {
+    margin: 0 0 12px;
+    font: 700 20px Manrope, sans-serif;
+}
+
+.panel-operacion > p {
+    color: var(--muted);
+}
+
+.formulario-operacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.formulario-operacion .form-label {
+    flex: 1 1 240px;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formulario-operacion .form-control,
+.formulario-operacion .form-select,
+.formulario-operacion select,
+.formulario-operacion input[name="codigo"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid #d8e0d5;
+    border-radius: 8px;
+    background-color: #fcfdfb;
+    color: var(--ink);
+}
+
+.formulario-operacion .btn {
+    min-height: 44px;
+    border-radius: 8px;
+    white-space: normal;
+}
+
+.encabezado-historial {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 38px;
+}
+
+.encabezado-historial h2 {
+    margin-bottom: 0;
+}
+
+.encabezado-historial .boton {
+    margin-left: auto;
+}
+
+.tabla-accesos {
+    margin-top: 18px;
+    border-radius: 12px;
+}
+
+.tabla-accesos table {
+    min-width: 900px;
+    font-size: 13px;
+}
+
+.tabla-accesos th {
+    padding: 15px 16px;
+    color: #42564a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.tabla-accesos td {
+    padding: 15px 16px;
+    vertical-align: middle;
+}
+
+.tabla-accesos tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.tabla-accesos td form {
+    min-width: 130px;
+}
+
+.tabla-accesos .formulario-salida-residente {
+    display: grid;
+    min-width: 150px;
+    gap: 6px;
+}
+
+.campo-folio-salida {
+    margin: 0;
+    color: #526157;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.campo-folio-salida input {
+    display: block;
+    width: 100%;
+    margin: 4px 0 0;
+    padding: 7px 8px;
+    border: 1px solid #d8e0d5;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.tabla-accesos td .btn {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -634,6 +942,19 @@ button:focus-visible {
 
 @media(max-width:850px) {
 
+    .reserva-condominio {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .nombre-condominio {
+        font-size: 36px;
+    }
+
+    .bloques-operacion {
+        grid-template-columns: 1fr;
+    }
+
     header,
     footer {
         padding: 20px
@@ -671,12 +992,69 @@ button:focus-visible {
         flex-direction: column
     }
 
+    .acciones-espacio {
+        justify-content: flex-start;
+    }
+
     nav {
         gap: 16px
     }
 }
 
 @media(max-width:520px) {
+    .pagina-alquilar {
+        padding: 28px 16px 42px;
+    }
+
+    .reserva-condominio {
+        gap: 22px;
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .detalle-reserva h1 {
+        font-size: 30px;
+    }
+
+    .nombre-condominio {
+        font-size: 32px;
+    }
+
+    .descripcion-reserva {
+        margin-top: 22px;
+    }
+
+    .panel-reserva {
+        padding: 22px;
+    }
+
+    .pagina-accesos {
+        padding-top: 22px;
+    }
+
+    .panel-operacion {
+        padding: 19px;
+    }
+
+    .formulario-operacion {
+        align-items: stretch;
+    }
+
+    .formulario-operacion .form-label,
+    .formulario-operacion .btn {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .encabezado-historial {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .encabezado-historial .boton {
+        margin-left: 0;
+    }
+
     .cuadricula {
         grid-template-columns: 1fr
     }
@@ -694,7 +1072,8 @@ button:focus-visible {
     }
 
     .pasos {
-        gap: 20px
+        gap: 10px;
+        margin-top: 30px
     }
 
     footer {

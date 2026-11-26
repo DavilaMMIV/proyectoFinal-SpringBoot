@@ -9,18 +9,25 @@ public class Acceso {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
     @ManyToOne(optional = false)
+    @JoinColumn(name = "alquiler_id")
     public Alquiler alquiler;
-    @Column(nullable = false, length = 120)
+    @Column(name = "persona", nullable = false, length = 120)
     public String persona;
-    @Column(nullable = false)
+    @Column(name = "tipo", nullable = false)
     public String tipo;
-    @Column(unique = true)
+    @Column(name = "codigo", unique = true)
     public String codigo;
+    @Column(name = "fecha_visita")
     public LocalDate fechaVisita;
+    @Column(name = "cancelado")
     public boolean cancelado;
+    @Column(name = "entrada")
     public LocalDateTime entrada;
+    @Column(name = "salida")
     public LocalDateTime salida;
+    @Column(name = "registrado_por")
     public String registradoPor;
+    @Column(name = "salida_por")
     public String salidaPor;
 
     public Long getId() {

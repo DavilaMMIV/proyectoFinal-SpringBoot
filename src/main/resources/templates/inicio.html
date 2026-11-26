@@ -14,29 +14,29 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
     </header>
     <main class="container-fluid">
         <section class="portada">
             <div>
-                <p class="antetitulo">ESPACIOS QUE SE SIENTEN COMO TÚ</p>
                 <h1>Tu siguiente capítulo<br>empieza en <em>casa.</em></h1>
-                <p>Encuentra tu condominio, elige cuándo mudarte y administra tu estancia en un solo lugar.</p><a
-                    class="boton btn btn-primary" href="#catalogo">Encuentra tu espacio ↗</a>
-                <div class="pasos"><span>01 / Explora</span><span>02 / Alquila</span><span>03 / Habita</span></div>
+                <p>Encuentra tu condominio, elige cuándo mudarte y administra tu estancia en un solo lugar.</p>
+                <div class="pasos" aria-label="Pasos para encontrar tu espacio">
+                    <span class="paso"><span class="paso-numero">01</span><span>Explora</span></span>
+                    <span class="paso"><span class="paso-numero">02</span><span>Alquila</span></span>
+                    <span class="paso"><span class="paso-numero">03</span><span>Habita</span></span>
+                </div>
             </div>
             <div class="arquitectura">
                 <img class="foto-portada" src="/imagenes/portada.jpg" alt="Interior de un condominio Habita"
                     width="800" height="450" fetchpriority="high">
-                <span class="leyenda">Diseñado para tu día a día.</span>
             </div>
         </section>
         <section id="catalogo">
             <div class="titulo-seccion">
                 <div>
-                    <p class="antetitulo">ENCUENTRA TU LUGAR</p>
                     <h2>Espacios disponibles para ti</h2>
-                </div><span>Comodidad en cada detalle</span>
+                </div>
             </div>
             <div class="cuadricula">
                 <article class="tarjeta card h-100 shadow-sm" th:each="c : ${condominios}">
@@ -66,8 +66,6 @@
         </section>
     </main>
     <footer><span class="marca">habita</span>
-        <form th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn btn-primary"
-                type="submit">Cerrar sesión</button></form>
     </footer>
 </body>
 

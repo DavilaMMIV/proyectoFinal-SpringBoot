@@ -57,8 +57,12 @@ public class ServicioAccesos {
         acceso.registradoPor = operador;
     }
 
-    public void entradaResidente(Long id, String operador) {
-        var alquiler = alquileres.bloquear(id).orElseThrow(() -> new IllegalArgumentException("Alquiler inexistente."));
+    public void entradaResidente(String folio, String operador) {
+        if (folio == null || folio.isBlank())
+            throw new IllegalArgumentException("Ingresa el folio de identificación del residente.");
+        var alquiler = alquileres.bloquearPorFolio(folio.trim())
+                .orElseThrow(() -> new IllegalArgumentException("El folio de identificación no es válido."));
+        var id = alquiler.id;
         if (alquiler.fechaInicio.isAfter(LocalDate.now()))
             throw new IllegalArgumentException("El alquiler aún no inicia.");
         if (accesos.existsByAlquilerIdAndTipoAndEntradaIsNotNullAndSalidaIsNull(id, "RESIDENTE"))
@@ -72,10 +76,13 @@ public class ServicioAccesos {
         accesos.save(acceso);
     }
 
-    public void salida(Long id, String operador) {
+    public void salida(Long id, String folio, String operador) {
         var acceso = obtener(id);
         if (acceso.entrada == null || acceso.salida != null)
             throw new IllegalArgumentException("No hay una entrada pendiente de salida.");
+        if ("RESIDENTE".equals(acceso.tipo)
+                && (folio == null || !acceso.alquiler.folio.equalsIgnoreCase(folio.trim())))
+            throw new IllegalArgumentException("El folio de identificación no corresponde al residente.");
         acceso.salida = LocalDateTime.now();
         acceso.salidaPor = operador;
     }

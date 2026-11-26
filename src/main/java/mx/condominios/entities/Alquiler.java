@@ -10,14 +10,14 @@ public class Alquiler {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
-    @JoinColumn(name = "account_id")
+    @JoinColumn(name = "cuenta_id")
     public Cuenta cuenta;
     @OneToOne(optional = false, fetch = FetchType.EAGER)
-    @JoinColumn(name = "condo_id", unique = true)
+    @JoinColumn(name = "condominio_id", unique = true)
     public Condominio condominio;
-    @Column(unique = true, nullable = false)
+    @Column(name = "folio", unique = true, nullable = false)
     public String folio;
-    @Column(name = "start_date")
+    @Column(name = "fecha_inicio")
     public LocalDate fechaInicio;
 
     public Long getId() {

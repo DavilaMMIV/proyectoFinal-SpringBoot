@@ -14,16 +14,15 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
     </header>
     <main class="container-fluid">
-        <p><a class="boton btn btn-primary" href="/administracion/accesos">Control de entradas y salidas</a></p>
         <div class="titulo-seccion">
-            <div>
-                <p class="antetitulo">ADMINISTRACIÓN</p>
-                <h1>Todo en su lugar.</h1>
-                <p>Un panorama de tu comunidad y sus residentes.</p>
-            </div><a class="boton btn btn-primary" href="/administracion/reporte.pdf">↓ Descargar reporte PDF</a>
+            <h1>Panel-Administracion</h1>
+            <div class="acciones-espacio">
+                <a class="boton btn btn-primary" href="/administracion/accesos">Control de entradas y salidas</a>
+                <a class="boton btn btn-primary" href="/administracion/reporte.pdf">Descargar reporte PDF</a>
+            </div>
         </div>
         <div class="estadisticas">
             <article><small>Condominios totales</small><strong th:text="${total}"></strong></article>
@@ -32,8 +31,7 @@
             <article><small>Renta mensual registrada · MXN</small><strong th:text="${'$' + ingresos}"></strong>
             </article>
         </div>
-        <h2>Directorio de residentes</h2>
-        <p class="atenuado">Las rentas registradas no representan pagos cobrados.</p>
+        <h2>Residentes registrados</h2>
         <div class="contenedor-tabla table-responsive">
             <table class="table table-hover align-middle mb-0">
                 <thead>
@@ -62,8 +60,6 @@
         </div>
     </main>
     <footer><span class="marca">habita</span>
-        <form th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn btn-primary"
-                type="submit">Cerrar sesión</button></form>
     </footer>
 </body>
 

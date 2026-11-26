@@ -8,15 +8,15 @@ public class Cuenta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     public Long id;
-    @Column(name = "email", nullable = false, unique = true)
+    @Column(name = "correo", nullable = false, unique = true)
     public String correo;
-    @Column(name = "password", nullable = false)
+    @Column(name = "contrasena", nullable = false)
     public String contrasena;
-    @Column(name = "name")
+    @Column(name = "nombre")
     public String nombre;
-    @Column(name = "phone")
+    @Column(name = "telefono")
     public String telefono;
-    @Column(name = "role")
+    @Column(name = "rol")
     public String rol;
 
     public Long getId() {

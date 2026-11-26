@@ -14,20 +14,19 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
     </header>
     <main class="container-fluid">
-        <p><a class="boton btn btn-primary" href="/mis-visitas">Mis visitas y accesos</a></p>
         <div class="titulo-seccion">
-            <div>
-                <p class="antetitulo">MI ESPACIO</p>
-                <h1>Bienvenido a casa.</h1>
-            </div><a class="boton btn btn-primary" href="/#catalogo">Explorar condominios ↗</a>
+            <h1>Bienvenido a tu espacio</h1>
+            <div class="acciones-espacio">
+                <a class="boton btn btn-primary" href="/mis-visitas">Mis visitas y accesos</a>
+            </div>
         </div>
         <p class="aviso alert alert-success" role="status" th:if="${exito}" th:text="${exito}"></p>
         <div class="vacio" th:if="${#lists.isEmpty(alquileres)}">
-            <h2>Tu próximo hogar te espera</h2>
-            <p>Aún no tienes un condominio alquilado.</p><a href="/#catalogo">Ver espacios disponibles →</a>
+            <h2>Tu Condominio</h2>
+            <p>Aún no tienes un condominio alquilado.</p>
         </div>
         <article class="alquiler card shadow-sm" th:each="r : ${alquileres}">
             <p class="antetitulo">TU CONDOMINIO</p>
@@ -40,8 +39,6 @@
         </article>
     </main>
     <footer><span class="marca">habita</span>
-        <form th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn btn-primary"
-                type="submit">Cerrar sesión</button></form>
     </footer>
 </body>
 
