@@ -76,13 +76,15 @@ public class ServicioAccesos {
         accesos.save(acceso);
     }
 
-    public void salida(Long id, String folio, String operador) {
+    public void salida(Long id, String folio, String codigo, String operador) {
         var acceso = obtener(id);
         if (acceso.entrada == null || acceso.salida != null)
             throw new IllegalArgumentException("No hay una entrada pendiente de salida.");
         if ("RESIDENTE".equals(acceso.tipo)
                 && (folio == null || !acceso.alquiler.folio.equalsIgnoreCase(folio.trim())))
             throw new IllegalArgumentException("El folio de identificación no corresponde al residente.");
+        if ("VISITANTE".equals(acceso.tipo) && (codigo == null || !acceso.codigo.equals(codigo.trim())))
+            throw new IllegalArgumentException("El código QR no corresponde a esta autorización de visita.");
         acceso.salida = LocalDateTime.now();
         acceso.salidaPor = operador;
     }

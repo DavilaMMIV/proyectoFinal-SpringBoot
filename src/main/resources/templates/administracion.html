@@ -14,7 +14,7 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form><img class="foto-perfil-navbar" src="/mi-foto" alt="Foto de perfil" th:if="${tieneFotoPerfil}">
     </header>
     <main class="container-fluid">
         <div class="titulo-seccion">
@@ -49,7 +49,9 @@
                         <td><span th:text="${r.cuenta.correo}"></span><br><small th:text="${r.cuenta.telefono}"></small>
                         </td>
                         <td th:text="${r.condominio.nombre}"></td>
-                        <td class="codigo" th:text="${r.folio}"></td>
+                        <td><span class="codigo" th:text="${r.folio}"></span><br>
+                            <img class="codigo-qr" th:src="@{/administracion/alquileres/{id}/qr(id=${r.id})}"
+                                alt="Código QR del folio de identificación del residente"></td>
                         <td th:text="${r.fechaInicio}"></td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(alquileres)}">

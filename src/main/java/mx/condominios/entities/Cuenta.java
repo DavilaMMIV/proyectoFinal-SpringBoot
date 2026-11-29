@@ -18,6 +18,10 @@ public class Cuenta {
     public String telefono;
     @Column(name = "rol")
     public String rol;
+    @Column(name = "foto_perfil", length = 2097152)
+    public byte[] fotoPerfil;
+    @Column(name = "foto_perfil_tipo", length = 20)
+    public String fotoPerfilTipo;
 
     public Long getId() {
         return id;

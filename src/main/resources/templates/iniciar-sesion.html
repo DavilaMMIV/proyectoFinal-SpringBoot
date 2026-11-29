@@ -15,7 +15,7 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form><img class="foto-perfil-navbar" src="/mi-foto" alt="Foto de perfil" th:if="${tieneFotoPerfil}">
     </header>
     <main class="container-fluid">
         <section class="contenedor-formulario card shadow-sm">

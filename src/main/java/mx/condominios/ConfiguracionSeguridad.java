@@ -35,8 +35,8 @@ public class ConfiguracionSeguridad {
                 .authorizeHttpRequests(
                         a -> a.requestMatchers("/", "/iniciar-sesion", "/registro", "/estilos.css", "/estilos-login.css", "/imagenes/**", "/error")
                                 .permitAll().requestMatchers("/administracion/**").hasRole("ADMINISTRADOR")
-                                .requestMatchers("/alquilar/**", "/mis-alquileres", "/mis-visitas/**").hasRole("USUARIO").anyRequest()
-                                .authenticated())
+                                .requestMatchers("/alquilar/**", "/mis-alquileres", "/mis-alquileres/**", "/mis-visitas/**")
+                                .hasRole("USUARIO").anyRequest().authenticated())
                 .formLogin(f -> f.loginPage("/iniciar-sesion").usernameParameter("correo")
                         .passwordParameter("contrasena").defaultSuccessUrl("/panel", true).permitAll())
                 .logout(l -> l.logoutUrl("/cerrar-sesion").logoutSuccessUrl("/")).build();

@@ -14,19 +14,20 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form><img class="foto-perfil-navbar" src="/mi-foto" alt="Foto de perfil" th:if="${tieneFotoPerfil}">
     </header>
     <main class="container-fluid">
         <section class="contenedor-formulario card shadow-sm">
             <h1>Crea tu cuenta</h1>
             <p>Usaremos estos datos para identificarte como residente.</p>
             <p class="aviso error alert alert-danger" role="alert" th:if="${error}" th:text="${error}"></p>
-            <form th:action="@{/registro}" method="post" th:object="${registro}"><label class="form-label">Nombre completo y
+            <form th:action="@{/registro}" method="post" enctype="multipart/form-data" th:object="${registro}"><label class="form-label">Nombre completo y
                     apellidos<input class="form-control" th:field="*{nombre}" autocomplete="name" minlength="5" maxlength="120"
                         required></label><label class="form-label">Correo electrónico<input class="form-control" type="email" th:field="*{correo}"
                         autocomplete="email" maxlength="180" required></label><label class="form-label">Teléfono<input class="form-control" type="tel"
                         th:field="*{telefono}" autocomplete="tel" pattern="[+0-9 ()\-]{10,20}" maxlength="20"
-                        required></label><label class="form-label">Contraseña<input class="form-control" type="password" name="contrasena" minlength="12"
+                        required></label><label class="form-label">Foto de perfil (opcional)<input class="form-control" type="file"
+                        name="fotoPerfil" accept="image/png,image/jpeg"><small>PNG o JPEG, hasta 2 MB.</small></label><label class="form-label">Contraseña<input class="form-control" type="password" name="contrasena" minlength="12"
                         maxlength="72" autocomplete="new-password" required><small>Mínimo 12
                         caracteres.</small></label><button class="btn btn-primary">Crear cuenta</button></form>
             <p>¿Ya tienes cuenta? <a href="/iniciar-sesion">Inicia sesión</a></p>

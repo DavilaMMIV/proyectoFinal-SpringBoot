@@ -12,7 +12,7 @@
 
 <body>
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
-        <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/panel">Mi panel</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
+        <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/panel">Mi panel</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form><img class="foto-perfil-navbar" src="/mi-foto" alt="Foto de perfil" th:if="${tieneFotoPerfil}">
     </header>
     <main class="container-fluid pagina-accesos">
         <div class="titulo-seccion">
@@ -39,19 +39,34 @@
             <div class="bloques-operacion">
                 <article class="panel-operacion">
                     <h2>Entrada de visitante</h2>
-                    <form class="formulario-operacion" th:action="@{/administracion/accesos/visita}" method="post"><label class="form-label">Código de autorización<input
-                        name="codigo" required maxlength="36"></label><button class="boton btn btn-primary" type="submit">Validar y
-                    registrar entrada</button></form>
+                    <form class="formulario-operacion" th:action="@{/administracion/accesos/visita}" method="post">
+                        <label class="form-label">Código de autorización<input name="codigo" required maxlength="36"></label>
+                        <div class="acciones-formulario-qr">
+                            <button class="btn btn-primary" type="button" data-qr-scan
+                                data-qr-input="codigo">Escanear QR</button>
+                            <button class="boton btn btn-primary" type="submit">Registrar manualmente</button>
+                        </div>
+                    </form>
                 </article>
                 <article class="panel-operacion">
                     <h2>Entrada de residente</h2>
                     <form class="formulario-operacion" th:action="@{/administracion/accesos/residente}" method="post">
                         <label class="form-label">Folio de identificación<input name="folio" maxlength="50"
                                 placeholder="HAB-…" autocomplete="off" required></label>
-                        <button class="boton btn btn-primary" type="submit">Registrar entrada</button>
+                        <div class="acciones-formulario-qr">
+                            <button class="btn btn-primary" type="button" data-qr-scan
+                                data-qr-input="folio">Escanear QR</button>
+                            <button class="boton btn btn-primary" type="submit">Registrar manualmente</button>
+                        </div>
                     </form>
                 </article>
             </div>
+            <section id="qr-scanner" class="qr-scanner-panel panel-operacion" hidden aria-labelledby="qr-scanner-title">
+                <h2 id="qr-scanner-title">Escáner QR</h2>
+                <p id="qr-scanner-status" role="status" aria-live="polite">Solicitando acceso a la cámara…</p>
+                <video id="qr-camera" autoplay muted playsinline aria-label="Vista de la cámara para leer un código QR"></video>
+                <button id="qr-scanner-stop" class="btn btn-outline-secondary" type="button">Cerrar cámara</button>
+            </section>
         </section>
         <section class="seccion-historial">
             <div class="encabezado-historial">
@@ -79,7 +94,9 @@
                         <td><span th:text="${a.tipo}"></span><br><span th:text="${a.alquiler.condominio.nombre}"></span>
                         </td>
                         <td><span th:text="${a.fechaVisita}"></span><br><span class="codigo"
-                                th:text="${a.codigo}"></span></td>
+                                th:text="${a.codigo}"></span><br><img class="codigo-qr" th:if="${a.tipo == 'VISITANTE'}"
+                                th:src="@{/accesos/{id}/qr(id=${a.id})}"
+                                alt="Código QR de autorización de visita"></td>
                         <td th:text="${a.estado}"></td>
                         <td th:text="${a.entrada == null ? '—' : #temporals.format(a.entrada, 'dd/MM/yyyy HH:mm:ss')}">
                         </td>
@@ -93,11 +110,16 @@
                                 th:action="@{/administracion/accesos/{id}/salida(id=${a.id})}" method="post">
                                 <label class="campo-folio-salida">Folio<input name="folio" maxlength="50"
                                         placeholder="HAB-…" autocomplete="off" required></label>
-                                <button class="btn btn-primary" type="submit">Registrar salida</button>
+                                <button class="btn btn-primary" type="button" data-qr-scan data-qr-input="folio">Escanear QR</button>
+                                <button class="btn btn-primary" type="submit">Registrar manualmente</button>
                             </form>
-                            <form th:if="${administrador and a.tipo != 'RESIDENTE' and a.entrada != null and a.salida == null}"
+                            <form class="formulario-salida-residente"
+                                th:if="${administrador and a.tipo == 'VISITANTE' and a.entrada != null and a.salida == null}"
                                 th:action="@{/administracion/accesos/{id}/salida(id=${a.id})}" method="post">
-                                <button class="btn btn-primary" type="submit">Registrar salida</button>
+                                <label class="campo-folio-salida">Código de autorización<input name="codigo" maxlength="36"
+                                        autocomplete="off" required></label>
+                                <button class="btn btn-primary" type="button" data-qr-scan data-qr-input="codigo">Escanear QR</button>
+                                <button class="btn btn-primary" type="submit">Registrar manualmente</button>
                             </form>
                             <form
                                 th:if="${!administrador and a.tipo == 'VISITANTE' and a.entrada == null and !a.cancelado}"
@@ -115,6 +137,9 @@
     </main>
     <footer><a href="/panel">Volver al panel</a>
     </footer>
+    <script th:if="${administrador}" src="https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/umd/zxing-browser.min.js"
+        defer></script>
+    <script th:if="${administrador}" th:src="@{/qr-scanner.js}" defer></script>
 </body>
 
 </html>

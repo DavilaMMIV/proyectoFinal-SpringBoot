@@ -8,6 +8,8 @@ import mx.condominios.repositories.RepositorioAlquileres;
 import mx.condominios.repositories.RepositorioCondominios;
 import mx.condominios.repositories.RepositorioCuentas;
 import mx.condominios.businessLayer.ServicioAlquileres;
+import mx.condominios.util.GeneradorCodigoQr;
+import mx.condominios.util.ValidadorFotoPerfil;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -17,11 +19,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.http.*;
+import org.springframework.web.multipart.MultipartFile;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
+import com.google.zxing.WriterException;
 
 @Controller
 public class ControladorWeb {
@@ -38,13 +43,6 @@ public class ControladorWeb {
         alquileres = r;
         servicio = s;
         codificador = p;
-    }
-
-    @ModelAttribute
-    void navegacion(Authentication a, Model m) {
-        m.addAttribute("sesionIniciada", a != null);
-        m.addAttribute("esAdministrador",
-                a != null && a.getAuthorities().stream().anyMatch(r -> r.getAuthority().equals("ROLE_ADMINISTRADOR")));
     }
 
     @GetMapping("/")
@@ -66,11 +64,23 @@ public class ControladorWeb {
     }
 
     @PostMapping("/registro")
-    String registrar(@Valid @ModelAttribute("registro") Registro formulario, BindingResult errores, Model m) {
+    String registrar(@Valid @ModelAttribute("registro") Registro formulario, BindingResult errores,
+            @RequestParam(name = "fotoPerfil", required = false) MultipartFile fotoPerfil, Model m) {
         if (errores.hasErrors()) {
             m.addAttribute("error",
                     "Revisa los datos: nombre completo, correo válido, teléfono de 10 a 20 caracteres y contraseña de 12 a 72 caracteres.");
             return "registro";
+        }
+        byte[] contenidoFoto = null;
+        String tipoFoto = null;
+        if (fotoPerfil != null && !fotoPerfil.isEmpty()) {
+            try {
+                contenidoFoto = fotoPerfil.getBytes();
+                tipoFoto = ValidadorFotoPerfil.validar(contenidoFoto);
+            } catch (IOException | IllegalArgumentException e) {
+                m.addAttribute("error", "La foto debe ser PNG o JPEG válida, de hasta 2 MB y máximo 2048 x 2048 píxeles.");
+                return "registro";
+            }
         }
         String correo = formulario.correo.trim().toLowerCase(java.util.Locale.ROOT);
         var a = new Cuenta();
@@ -79,6 +89,8 @@ public class ControladorWeb {
         a.telefono = formulario.telefono;
         a.contrasena = codificador.encode(formulario.contrasena);
         a.rol = "USUARIO";
+        a.fotoPerfil = contenidoFoto;
+        a.fotoPerfilTipo = tipoFoto;
         try {
             cuentas.saveAndFlush(a);
         } catch (org.springframework.dao.DataIntegrityViolationException e) {
@@ -99,6 +111,20 @@ public class ControladorWeb {
     String misAlquileres(Authentication a, Model m) {
         m.addAttribute("alquileres", alquileres.buscarPorCorreoDeCuenta(a.getName()));
         return "mis-alquileres";
+    }
+
+    @GetMapping("/mi-foto")
+    ResponseEntity<byte[]> fotoPerfil(Authentication autenticacion) {
+        Cuenta cuenta = cuentas.buscarPorCorreo(autenticacion.getName())
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (cuenta.fotoPerfil == null || cuenta.fotoPerfilTipo == null) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(cuenta.fotoPerfilTipo))
+                .cacheControl(CacheControl.noStore().cachePrivate())
+                .header("X-Content-Type-Options", "nosniff")
+                .body(cuenta.fotoPerfil);
     }
 
     @GetMapping("/alquilar/{id}")
@@ -135,7 +161,7 @@ public class ControladorWeb {
     }
 
     @GetMapping("/administracion/reporte.pdf")
-    ResponseEntity<byte[]> generarReportePdf() {
+    ResponseEntity<byte[]> generarReportePdf() throws WriterException, IOException {
         var salida = new ByteArrayOutputStream();
         var documento = new Document(PageSize.A4.rotate());
         PdfWriter.getInstance(documento, salida);
@@ -144,14 +170,21 @@ public class ControladorWeb {
                 new Paragraph("HABITA | Reporte de residentes", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 18)));
         documento.add(new Paragraph("Fecha: " + LocalDate.now() + " | Importes mensuales en MXN"));
         documento.add(new Paragraph(" "));
-        var tabla = new PdfPTable(new float[] { 2, 3, 3, 2, 4, 2, 2 });
+        var tabla = new PdfPTable(new float[] { 2, 2.8f, 2.8f, 1.8f, 3.5f, 2, 1.7f, 1.7f });
         tabla.setWidthPercentage(100);
-        for (String h : new String[] { "Condominio", "Residente", "Correo", "Teléfono", "Folio", "Inicio", "Renta" })
+        for (String h : new String[] { "Condominio", "Residente", "Correo", "Teléfono", "Folio", "Inicio", "Renta",
+                "QR" })
             tabla.addCell(h);
         for (var r : alquileres.findAll()) {
             for (String s : new String[] { r.condominio.nombre, r.cuenta.nombre, r.cuenta.correo, r.cuenta.telefono,
                     r.folio, r.fechaInicio.toString(), "$" + r.condominio.precio })
                 tabla.addCell(new Phrase(s, FontFactory.getFont(FontFactory.HELVETICA, 9)));
+            var imagenQr = Image.getInstance(GeneradorCodigoQr.generarPng(r.folio));
+            imagenQr.scaleToFit(48, 48);
+            var celdaQr = new PdfPCell(imagenQr);
+            celdaQr.setHorizontalAlignment(Element.ALIGN_CENTER);
+            celdaQr.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            tabla.addCell(celdaQr);
         }
         documento.add(tabla);
         documento.close();

@@ -3,6 +3,7 @@ package mx.condominios.controllers;
 import mx.condominios.repositories.RepositorioAccesos;
 import mx.condominios.repositories.RepositorioAlquileres;
 import mx.condominios.businessLayer.ServicioAccesos;
+import mx.condominios.util.GeneradorCodigoQr;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +17,7 @@ import java.io.ByteArrayOutputStream;
 import org.springframework.http.*;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.*;
+import com.google.zxing.WriterException;
 
 @Controller
 public class ControladorAccesos {
@@ -44,6 +46,49 @@ public class ControladorAccesos {
         modelo.addAttribute("accesos", accesos.findAllByOrderByIdDesc());
         modelo.addAttribute("administrador", true);
         return "accesos";
+    }
+
+    @GetMapping("/accesos/{id}/qr")
+    ResponseEntity<byte[]> codigoQr(@PathVariable Long id, Authentication usuario)
+            throws WriterException, java.io.IOException {
+        var acceso = accesos.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND));
+        boolean administrador = usuario.getAuthorities().stream()
+                .anyMatch(autoridad -> autoridad.getAuthority().equals("ROLE_ADMINISTRADOR"));
+        if (!"VISITANTE".equals(acceso.tipo)
+                || (!administrador && !acceso.alquiler.cuenta.correo.equals(usuario.getName()))) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        return respuestaQr(acceso.codigo);
+    }
+
+    @GetMapping("/mis-alquileres/{id}/qr")
+    ResponseEntity<byte[]> codigoQrFolio(@PathVariable Long id, Authentication usuario)
+            throws WriterException, java.io.IOException {
+        var alquiler = alquileres.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND));
+        if (!alquiler.cuenta.correo.equals(usuario.getName())) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        return respuestaQr(alquiler.folio);
+    }
+
+    @GetMapping("/administracion/alquileres/{id}/qr")
+    ResponseEntity<byte[]> codigoQrResidente(@PathVariable Long id)
+            throws WriterException, java.io.IOException {
+        var alquiler = alquileres.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(HttpStatus.NOT_FOUND));
+        return respuestaQr(alquiler.folio);
+    }
+
+    private ResponseEntity<byte[]> respuestaQr(String contenido) throws WriterException, java.io.IOException {
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .header("X-Content-Type-Options", "nosniff")
+                .contentType(MediaType.IMAGE_PNG)
+                .body(GeneradorCodigoQr.generarPng(contenido));
     }
 
     @GetMapping("/administracion/accesos/reporte.pdf")
@@ -116,9 +161,10 @@ public class ControladorAccesos {
     }
 
     @PostMapping("/administracion/accesos/{id}/salida")
-    String salida(@PathVariable Long id, @RequestParam(required = false) String folio, Authentication usuario,
-            RedirectAttributes mensajes) {
-        return ejecutar(() -> servicio.salida(id, folio, usuario.getName()), mensajes, "/administracion/accesos");
+    String salida(@PathVariable Long id, @RequestParam(required = false) String folio,
+            @RequestParam(required = false) String codigo, Authentication usuario, RedirectAttributes mensajes) {
+        return ejecutar(() -> servicio.salida(id, folio, codigo, usuario.getName()), mensajes,
+                "/administracion/accesos");
     }
 
     private String ejecutar(Runnable operacion, RedirectAttributes mensajes, String destino) {

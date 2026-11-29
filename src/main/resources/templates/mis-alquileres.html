@@ -14,7 +14,7 @@
     <header class="barra-navegacion navbar d-flex flex-wrap gap-3"><a class="marca" href="/">▦ habita<span>CONDOMINIOS</span></a>
         <nav class="flex-wrap" aria-label="Navegación principal"><a class="btn boton-navegacion" href="/">Explorar</a><a class="btn boton-navegacion" href="/panel" th:if="${sesionIniciada}"
                 th:text="${esAdministrador ? 'Administración' : 'Mi espacio'}">Mi espacio</a><a class="btn boton-navegacion" href="/iniciar-sesion"
-                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form>
+                th:unless="${sesionIniciada}">Iniciar sesión</a></nav><form class="form-cerrar-sesion" th:if="${sesionIniciada}" th:action="@{/cerrar-sesion}" method="post"><button class="btn boton-cerrar-sesion" type="submit">Cerrar sesión</button></form><img class="foto-perfil-navbar" src="/mi-foto" alt="Foto de perfil" th:if="${tieneFotoPerfil}">
     </header>
     <main class="container-fluid">
         <div class="titulo-seccion">
@@ -34,6 +34,8 @@
             <p th:text="${'Residente: ' + r.cuenta.nombre}"></p>
             <p th:text="${'Inicio: ' + r.fechaInicio + ' · $' + r.condominio.precio + ' MXN / mes'}"></p>
             <div class="folio"><small>FOLIO PERSONAL DE IDENTIFICACIÓN</small><strong th:text="${r.folio}"></strong>
+                <img class="codigo-qr" th:src="@{/mis-alquileres/{id}/qr(id=${r.id})}"
+                    alt="Código QR del folio personal de identificación">
                 <p>Este folio identifica tu alquiler. Las entradas y salidas las registra el personal en el control de accesos.</p>
             </div>
         </article>
