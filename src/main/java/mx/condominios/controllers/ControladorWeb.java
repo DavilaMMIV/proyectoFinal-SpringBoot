@@ -8,9 +8,12 @@ import mx.condominios.repositories.RepositorioAlquileres;
 import mx.condominios.repositories.RepositorioCondominios;
 import mx.condominios.repositories.RepositorioCuentas;
 import mx.condominios.businessLayer.ServicioAlquileres;
+import mx.condominios.businessLayer.ServicioCorreo;
 import mx.condominios.util.GeneradorCodigoQr;
 import mx.condominios.util.ValidadorFotoPerfil;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.ui.Model;
@@ -30,18 +33,21 @@ import com.google.zxing.WriterException;
 
 @Controller
 public class ControladorWeb {
+    private static final Logger logger = LoggerFactory.getLogger(ControladorWeb.class);
     private final RepositorioCuentas cuentas;
     private final RepositorioCondominios condominios;
     private final RepositorioAlquileres alquileres;
     private final ServicioAlquileres servicio;
+    private final ServicioCorreo servicioCorreo;
     private final PasswordEncoder codificador;
 
     public ControladorWeb(RepositorioCuentas a, RepositorioCondominios c, RepositorioAlquileres r, ServicioAlquileres s,
-            PasswordEncoder p) {
+            ServicioCorreo sc, PasswordEncoder p) {
         cuentas = a;
         condominios = c;
         alquileres = r;
         servicio = s;
+        servicioCorreo = sc;
         codificador = p;
     }
 
@@ -96,6 +102,11 @@ public class ControladorWeb {
         } catch (org.springframework.dao.DataIntegrityViolationException e) {
             m.addAttribute("error", "Ese correo ya está registrado.");
             return "registro";
+        }
+        try {
+            servicioCorreo.enviarCuentaCreada(a.correo);
+        } catch (org.springframework.mail.MailException e) {
+            logger.warn("No se pudo enviar el correo de cuenta creada.", e);
         }
         return "redirect:/iniciar-sesion?registrado";
     }
